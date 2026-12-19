@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wide Awake · Vision Board Studio</title>
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <main class="board" aria-label="Wide Awake, a coastal vision board">
+    <figure class="layer tile ocean">
+      <img src="photos/breach.jpg" alt="A humpback whale bursts into a blue sky above the spray.">
+    </figure>
+    <figure class="layer tile lookout">
+      <img src="photos/lookout.jpg" alt="A watcher in a red sweater raises binoculars to the sea.">
+    </figure>
+    <figure class="layer tile room">
+      <img src="photos/lamplight.jpg" alt="A pleated lamp lights an open book by a window at dusk.">
+    </figure>
+    <figure class="layer tile coffee">
+      <img src="photos/rosetta.jpg" alt="A fern in latte foam inside a blue-rimmed cup.">
+    </figure>
+    <figure class="layer tile night">
+      <img src="photos/aurora.jpg" alt="Northern lights over a fjord and a handful of lit windows.">
+    </figure>
+    <figure class="layer tile flowers">
+      <img src="photos/poppies.png" alt="Two sunlit poppies on slender stems.">
+    </figure>
+    <header class="layer masthead">
+      <p>Field notes &nbsp; / &nbsp; No. 01</p>
+      <h1><span>Wide</span> <em>Awake</em></h1>
+    </header>
+    <p class="layer note">follow the light</p>
+  </main>
+  <script>
+    const board = document.querySelector(".board");
+    const options = new URLSearchParams(location.search);
+    const mode = options.get("fit");
+    board.dataset.layout = options.get("layout") || "desktop";
+    function fitBoard() {
+      const x = innerWidth / board.offsetWidth;
+      const y = innerHeight / board.offsetHeight;
+      const scale = mode === "cover" ? Math.max(x, y) : Math.min(x, y);
+      board.style.setProperty("--scale-x", mode === "stretch" ? x : scale);
+      board.style.setProperty("--scale-y", mode === "stretch" ? y : scale);
+    }
+    fitBoard();
+    addEventListener("resize", fitBoard);
+  </script>
+</body>
+</html>

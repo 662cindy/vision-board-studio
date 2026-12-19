@@ -1,0 +1,167 @@
+:root {
+  color-scheme: only light;
+  --paper: #f7f0dc;
+  --ink: #11243a;
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; }
+body { overflow: hidden; background: var(--ink); }
+.board {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper);
+  transform: translate(-50%, -50%) scale(var(--scale-x, 1), var(--scale-y, 1));
+}
+.layer {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: var(--z);
+  margin: 0;
+  transform: rotate(var(--tilt, 0deg));
+}
+.tile { width: var(--w); height: var(--h); }
+.tile img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--crop, center);
+  clip-path: var(--edge, none);
+}
+/* Offset the cut edge to reveal a thin paper backing. */
+.lookout::before, .night::before, .room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: var(--edge);
+  transform: var(--lip);
+}
+
+/* Coordinates refer to the unscaled 1600 × 900 artboard. */
+.ocean {
+  --x: 280px; --y: -8px; --w: 1104px; --h: 736px; --z: 1; --crop: 50% 50%;
+}
+.lookout {
+  --x: -8px; --y: -42px; --w: 504px; --h: 756px; --z: 3; --crop: 50% 50%;
+  --lip: translate(6px, 1px);
+  --edge: polygon(0 0, 98% 0, 96% 7%, 96.4% 8.2%, 95% 11%, 95.3% 12%, 94% 14%,
+    94.5% 14.9%, 92% 20%, 92.4% 21%, 91% 22%, 91.2% 24%, 89% 29%, 89.7% 29.7%,
+    88% 32%, 88.3% 34%, 87% 35%, 85% 42%, 85.7% 43%, 84% 47%, 84.4% 49%,
+    82.5% 51%, 82% 56%, 81% 56.3%, 79% 63%, 80% 64%, 78% 68%, 73% 100%, 0 100%);
+}
+.room {
+  --x: 1064px; --y: -57px; --w: 538px; --h: 663px; --z: 2; --crop: 50% 40%;
+  --lip: translateX(-3px);
+  --edge: polygon(38% 0, 100% 0, 100% 100%, 0 100%, 15% 37%);
+}
+.coffee {
+  --x: -30px; --y: 506px; --w: 598px; --h: 510px; --z: 4; --crop: 50% 50%; --tilt: -8deg;
+  border-top: 7px solid var(--paper);
+  border-right: 8px solid var(--paper);
+}
+.night {
+  --x: 456px; --y: 417px; --w: 1150px; --h: 575px; --z: 4; --crop: 50% 57%;
+  --lip: translate(-1px, -5px);
+  --edge: polygon(0 51%, 10% 45%, 12% 45.3%, 16% 41%, 18% 41.6%, 24% 36%, 26% 36.7%,
+    30% 34%, 32% 34.4%, 34% 32%, 35% 32.5%, 41% 29%, 43% 29.5%, 47% 27%,
+    49% 27.6%, 50% 26%, 53% 26.3%, 56% 24%, 60% 23%, 61% 22%, 64% 22.4%,
+    67% 20%, 69% 20.3%, 71% 18%, 72% 18.5%, 78% 15%, 80% 15.5%, 85% 13%,
+    88% 13.4%, 94% 10%, 95% 10.5%, 100% 8%, 100% 100%, 0 100%);
+}
+.flowers {
+  --x: 390px; --y: 430px; --w: 340px; --h: 510px; --z: 6; --crop: 50% 50%; --tilt: 8deg;
+  filter: drop-shadow(3px 5px 4px rgb(24 16 10 / 24%));
+}
+.masthead {
+  --x: 746px; --y: 392px; --z: 7; --tilt: -5deg;
+  color: var(--ink);
+  filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 17%));
+}
+.masthead p {
+  width: max-content;
+  margin: 0 0 6px 17px;
+  background: var(--ink);
+  padding: 7px 10px 6px 13px;
+  font: bold 14px/1.1 "Courier New", monospace;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+h1 { margin: 0; font: normal 98px/.94 "Times New Roman", serif; letter-spacing: -.065em; }
+h1 span, h1 em {
+  display: block;
+  width: max-content;
+  padding: 0 19px 7px 12px;
+  background: var(--paper);
+}
+h1 em {
+  margin: -6px 0 0 74px;
+  color: #a52917;
+  padding-left: 19px;
+  transform: rotate(3deg);
+}
+.note {
+  --x: 1193px; --y: 449px; --z: 8; --tilt: 4deg;
+  padding: 6px 13px;
+  color: var(--ink);
+  background: #ffe592;
+  font: 22px/1.1 "Courier New", monospace;
+  letter-spacing: -.04em;
+}
+
+/* iPad: relocate each source image before fitting the finished canvas. */
+.board[data-layout="landscape"] { width: 1416px; height: 984px; }
+[data-layout="landscape"] .ocean   { --x: 210px; --y: 0px; --w: 1008px; --h: 705px; }
+[data-layout="landscape"] .lookout { --x: -14px; --y: -4px; --w: 452px; --h: 678px; }
+[data-layout="landscape"] .room    { --x: 933px; --y: 0px; --w: 486px; --h: 600px; }
+[data-layout="landscape"] .coffee  { --x: -42px; --y: 544px; --w: 572px; --h: 496px; }
+[data-layout="landscape"] .night   { --x: 439px; --y: 445px; --w: 985px; --h: 547px; }
+[data-layout="landscape"] .flowers { --x: 338px; --y: 468px; --w: 360px; --h: 540px; }
+[data-layout="landscape"] .masthead { --x: 660px; --y: 391px; }
+[data-layout="landscape"] h1 { font-size: 88px; }
+[data-layout="landscape"] .note { --x: 1040px; --y: 452px; }
+
+.board[data-layout="portrait"] { width: 984px; height: 1416px; }
+[data-layout="portrait"] .ocean   { --x: -8px; --y: 0px; --w: 1000px; --h: 697px; }
+[data-layout="portrait"] .lookout {
+  --x: -22px; --y: 486px; --w: 510px; --h: 765px; --tilt: -4deg;
+  border-top: 6px solid var(--paper);
+}
+[data-layout="portrait"] .room {
+  --x: 301px; --y: 485px; --w: 700px; --h: 752px; --crop: 50% 26%;
+  --edge: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+  --lip: translateY(-6px);
+}
+[data-layout="portrait"] .coffee  { --x: -53px; --y: 929px; --w: 536px; --h: 542px; --z: 5; }
+[data-layout="portrait"] .night   {
+  --x: -6px; --y: 885px; --w: 1000px; --h: 536px;
+  --edge: polygon(0 53%, 42% 37%, 49% 32%, 52% 33%, 57% 29%, 60% 29.5%, 68% 24%, 70% 25%,
+    77% 20%, 78% 21%, 85% 18%, 90% 14%, 93% 15%, 100% 10%, 100% 100%, 0 100%);
+}
+[data-layout="portrait"] .flowers { --x: 338px; --y: 938px; --w: 322px; --h: 483px; }
+[data-layout="portrait"] .masthead { --x: 330px; --y: 368px; }
+[data-layout="portrait"] h1 { font-size: 88px; }
+[data-layout="portrait"] .note { --x: 675px; --y: 923px; --tilt: -4deg; }
+
+/* Experimental phone lock-screen crop. Leave room for system time at top. */
+.board[data-layout="phone"] {width:585px; height:1266px; background:#102337;}
+[data-layout="phone"] .night {--x:0px; --y:0px; --w:585px; --h:468px; --z:1; --edge:none; --crop:50% 18%;}
+[data-layout="phone"] .night::before {display:none;}
+[data-layout="phone"] .night::after {content:""; position:absolute; inset:0; background:linear-gradient(#07182fd9,#07182f45 62%,transparent);}
+[data-layout="phone"] .ocean {--x:-10px; --y:333px; --w:605px; --h:440px; --z:2; --crop:50% 51%; --edge:polygon(0 4%, 47% 0, 100% 9%, 100% 100%, 0 100%);}
+[data-layout="phone"] .lookout {--x:-30px; --y:610px; --w:295px; --h:508px; --z:3; --crop:50% 44%; --tilt:-5deg;}
+[data-layout="phone"] .room {--x:241px; --y:715px; --w:386px; --h:540px; --z:3; --crop:53% 38%; --edge:polygon(10% 7%, 100% 0, 100% 100%, 0 100%);}
+[data-layout="phone"] .coffee {--x:-40px; --y:989px; --w:422px; --h:309px; --z:4; --tilt:-6deg;}
+[data-layout="phone"] .flowers {--x:325px; --y:968px; --w:225px; --h:331px; --z:5; --tilt:7deg;}
+[data-layout="phone"] .masthead {--x:234px; --y:641px; --z:6; --tilt:-4deg;}
+[data-layout="phone"] h1 {font-size:69px;}
+[data-layout="phone"] h1 em {margin-left:38px;}
+[data-layout="phone"] .note {display:none;}
