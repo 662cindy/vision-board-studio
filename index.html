@@ -44,6 +44,13 @@
       board.style.setProperty("--scale-x", mode === "stretch" ? x : scale);
       board.style.setProperty("--scale-y", mode === "stretch" ? y : scale);
     }
+    addEventListener("load", () => {
+      const missing = [...board.querySelectorAll("img")]
+        .filter(image => !image.complete || !image.naturalWidth)
+        .map(image => image.getAttribute("src") || "(空图片路径)");
+      if (!document.querySelector('link[href="board.css"]')?.sheet) missing.unshift("board.css");
+      document.documentElement.dataset.exportAssets = encodeURIComponent(missing.join("、"));
+    });
     fitBoard();
     addEventListener("resize", fitBoard);
   </script>

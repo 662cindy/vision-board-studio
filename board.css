@@ -158,10 +158,23 @@ h1 em {
 [data-layout="phone"] .night::after {content:""; position:absolute; inset:0; background:linear-gradient(#07182fd9,#07182f45 62%,transparent);}
 [data-layout="phone"] .ocean {--x:-10px; --y:333px; --w:605px; --h:440px; --z:2; --crop:50% 51%; --edge:polygon(0 4%, 47% 0, 100% 9%, 100% 100%, 0 100%);}
 [data-layout="phone"] .lookout {--x:-30px; --y:610px; --w:295px; --h:508px; --z:3; --crop:50% 44%; --tilt:-5deg;}
-[data-layout="phone"] .room {--x:241px; --y:715px; --w:386px; --h:540px; --z:3; --crop:53% 38%; --edge:polygon(10% 7%, 100% 0, 100% 100%, 0 100%);}
-[data-layout="phone"] .coffee {--x:-40px; --y:989px; --w:422px; --h:309px; --z:4; --tilt:-6deg;}
-[data-layout="phone"] .flowers {--x:325px; --y:968px; --w:225px; --h:331px; --z:5; --tilt:7deg;}
+[data-layout="phone"] .room {--x:184px; --y:739px; --w:443px; --h:529px; --z:3; --crop:53% 38%; --edge:polygon(10% 7%, 100% 0, 100% 100%, 0 100%);}
+[data-layout="phone"] .coffee {--x:-30px; --y:914px; --w:382px; --h:362px; --crop:50% 16%; --z:4; --tilt:-6deg;}
+[data-layout="phone"] .flowers {--x:312px; --y:925px; --w:232px; --h:348px; --z:5; --tilt:7deg;}
 [data-layout="phone"] .masthead {--x:234px; --y:641px; --z:6; --tilt:-4deg;}
 [data-layout="phone"] h1 {font-size:69px;}
 [data-layout="phone"] h1 em {margin-left:38px;}
 [data-layout="phone"] .note {display:none;}
+
+[data-layout="phone"] .note.show-on-phone {
+  display: block;
+  --x: 282px; --y: 827px; --tilt: 3deg;
+  max-width: 240px;
+  overflow-wrap: anywhere;
+}
+
+/* Shorter phones lose more at the top and bottom when filling the screen. */
+@media (min-aspect-ratio: 1/2) {
+  [data-layout="phone"] .coffee { --y: 854px; --w: 354px; --h: 345px; }
+  [data-layout="phone"] .flowers { --y: 876px; }
+}
