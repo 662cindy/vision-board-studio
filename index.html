@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wide Awake · Vision Board Studio</title>
+  <title>Vision Board Studio</title>
   <link rel="stylesheet" href="board.css">
 </head>
 <body>
-  <main class="board" aria-label="Wide Awake, a coastal vision board">
+  <main class="board" aria-label="A coastal vision board">
     <figure class="layer tile ocean">
       <img src="photos/breach.jpg" alt="A humpback whale bursts into a blue sky above the spray.">
     </figure>
@@ -28,9 +28,17 @@
     </figure>
     <header class="layer masthead">
       <p>Field notes &nbsp; / &nbsp; No. 01</p>
-      <h1><span>Wide</span> <em>Awake</em></h1>
+      <h1 class="legacy-title"><span>Wide</span> <em>Awake</em></h1>
+      <h1 class="year" aria-label="2027"><span aria-hidden="true">2</span><span aria-hidden="true">0</span><span aria-hidden="true">2</span><span aria-hidden="true">7</span></h1>
+      <p class="theme" aria-label="A year of firsts">
+        <span aria-hidden="true">A year of</span><strong aria-hidden="true">Firsts.</strong>
+      </p>
     </header>
+    <!-- Edit the phrases below to fill in your own intentions. -->
     <p class="layer note">follow the light</p>
+    <p class="layer clipping clipping-courage">Go before you feel ready.</p>
+    <p class="layer clipping clipping-morning">A slower Sunday.</p>
+    <p class="layer clipping clipping-friends">Make room for friends.</p>
   </main>
   <script>
     const board = document.querySelector(".board");

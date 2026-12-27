@@ -1,4 +1,4 @@
-# Wide Awake 素材清单
+# Vision Board Studio 素材清单
 
 六张图均在本项目中使用 OpenAI 内置图像生成工具以纯文字生成，没有输入参考图片。图中场景属于创作，无外部摄影原页。下表链接指向可编辑的实际素材。日期为生成或制作日期。
 
@@ -10,8 +10,8 @@
 | [rosetta.jpg](photos/rosetta.jpg) | 咖啡拉花，AI 生成 | 无 | 生成输出条款，未另授许可 | 2026-12-19 |
 | [aurora.jpg](photos/aurora.jpg) | 极光与峡湾，AI 生成 | 无 | 生成输出条款，未另授许可 | 2026-12-19 |
 | [poppies.png](photos/poppies.png) | 透明花枝，AI 生成 | 无 | 生成输出条款，未另授许可 | 2026-12-19 |
-| [preview.png](preview.png) | 上述六图与本项目 HTML/CSS 排版合成，缩至 960 × 540 | 无 | 图片同上，代码和文档见 LICENSE | 2026-12-19 |
-| [wide-awake-1920x1080.png](wide-awake-1920x1080.png) | 同一套六张图的电脑壁纸成品 | 无 | 图片同上 | 2026-12-27 |
+| [preview.png](preview.png) | 上述六图与本项目 HTML/CSS 排版合成，缩至 960 × 540 | 无 | 图片同上，代码和文档见 LICENSE | 2026-12-27 |
+| [wide-awake-1920x1080.png](wide-awake-1920x1080.png) | 同一套六张图的 2027 · A Year of Firsts 电脑壁纸 | 无 | 图片同上 | 2026-12-27 |
 | [preview-iphone.png](preview-iphone.png) | 同一套六张图的 iPhone 锁屏示例，1170 × 2532 | 无 | 图片同上 | 2026-12-27 |
 
 核对日期为 2026-12-19。[OpenAI 使用条款的 Content 部分](https://openai.com/policies/terms-of-use/)说明，在适用法律允许的范围内，用户与 OpenAI 之间的输出权利归用户，生成结果可能与他人相似。这里将生成图用于本项目拼贴及随示例提供的独立素材。该条款不构成对下载者的开源授权，也不保证作品独占或一定享有著作权。发布时请保留 AI 来源说明，并对照适用账户条款及[分享与发布政策](https://openai.com/policies/sharing-publication-policy/)。

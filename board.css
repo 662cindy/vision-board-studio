@@ -85,7 +85,7 @@ body { overflow: hidden; background: var(--ink); }
   color: var(--ink);
   filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 17%));
 }
-.masthead p {
+.masthead > p:first-child {
   width: max-content;
   margin: 0 0 6px 17px;
   background: var(--ink);
@@ -95,14 +95,14 @@ body { overflow: hidden; background: var(--ink); }
   text-transform: uppercase;
   color: var(--paper);
 }
-h1 { margin: 0; font: normal 98px/.94 "Times New Roman", serif; letter-spacing: -.065em; }
-h1 span, h1 em {
+.legacy-title { margin: 0; font: normal 98px/.94 "Times New Roman", serif; letter-spacing: -.065em; }
+.legacy-title span, .legacy-title em {
   display: block;
   width: max-content;
   padding: 0 19px 7px 12px;
   background: var(--paper);
 }
-h1 em {
+.legacy-title em {
   margin: -6px 0 0 74px;
   color: #a52917;
   padding-left: 19px;
@@ -126,7 +126,7 @@ h1 em {
 [data-layout="landscape"] .night   { --x: 439px; --y: 445px; --w: 985px; --h: 547px; }
 [data-layout="landscape"] .flowers { --x: 338px; --y: 468px; --w: 360px; --h: 540px; }
 [data-layout="landscape"] .masthead { --x: 660px; --y: 391px; }
-[data-layout="landscape"] h1 { font-size: 88px; }
+[data-layout="landscape"] .legacy-title { font-size: 88px; }
 [data-layout="landscape"] .note { --x: 1040px; --y: 452px; }
 
 .board[data-layout="portrait"] { width: 984px; height: 1416px; }
@@ -148,7 +148,7 @@ h1 em {
 }
 [data-layout="portrait"] .flowers { --x: 338px; --y: 938px; --w: 322px; --h: 483px; }
 [data-layout="portrait"] .masthead { --x: 330px; --y: 368px; }
-[data-layout="portrait"] h1 { font-size: 88px; }
+[data-layout="portrait"] .legacy-title { font-size: 88px; }
 [data-layout="portrait"] .note { --x: 675px; --y: 923px; --tilt: -4deg; }
 
 /* Experimental phone lock-screen crop. Leave room for system time at top. */
@@ -162,8 +162,8 @@ h1 em {
 [data-layout="phone"] .coffee {--x:-30px; --y:914px; --w:382px; --h:362px; --crop:50% 16%; --z:4; --tilt:-6deg;}
 [data-layout="phone"] .flowers {--x:312px; --y:925px; --w:232px; --h:348px; --z:5; --tilt:7deg;}
 [data-layout="phone"] .masthead {--x:234px; --y:641px; --z:6; --tilt:-4deg;}
-[data-layout="phone"] h1 {font-size:69px;}
-[data-layout="phone"] h1 em {margin-left:38px;}
+[data-layout="phone"] .legacy-title {font-size:69px;}
+[data-layout="phone"] .legacy-title em {margin-left:38px;}
 [data-layout="phone"] .note {display:none;}
 
 [data-layout="phone"] .note.show-on-phone {
@@ -177,4 +177,100 @@ h1 em {
 @media (min-aspect-ratio: 1/2) {
   [data-layout="phone"] .coffee { --y: 854px; --w: 354px; --h: 345px; }
   [data-layout="phone"] .flowers { --y: 876px; }
+}
+
+/* Replace each digit independently without moving the surrounding collage. */
+.masthead .year {
+  display: none;
+  align-items: center;
+  gap: .05em;
+  margin: 12px 0 0;
+  font: 700 117px/.98 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.masthead .year span {
+  display: grid;
+  place-items: center;
+  width: .74em;
+  height: 1.06em;
+  padding-bottom: .035em;
+  background-color: #f7ead3;
+  background-image: repeating-linear-gradient(1deg, transparent 0 3px, #22120709 4px, transparent 5px);
+  transform: translateY(.015em) rotate(-4deg);
+}
+.masthead .year span:nth-child(2) {
+  background-color: #22455d;
+  color: #f7ead3;
+  font-family: "Times New Roman", serif;
+  transform: translateY(.075em) rotate(7deg);
+}
+.masthead .year span:nth-child(3) {
+  background-color: #f4d28a;
+  font-style: italic;
+  transform: translateY(-.03em) rotate(-2deg);
+}
+.masthead .year span:nth-child(4) {
+  background-color: #a8281b;
+  color: #fff4dc;
+  transform: translateY(.045em) rotate(7deg);
+}
+[data-layout="desktop"] .masthead .legacy-title { display: none; }
+[data-layout="desktop"] .masthead .year { display: flex; }
+
+/* Additional editable clippings for the desktop arrangement. */
+.theme, .clipping { display: none; }
+
+[data-layout="desktop"] .theme {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  gap: 4px;
+  margin: 6px 0 0 53px;
+  transform: rotate(2deg);
+  color: #203e42;
+}
+.theme span, .theme strong {
+  display: block;
+  background: #e9dfc2;
+  padding: .16em .37em .20em;
+}
+.theme span {
+  background: #d9e4de;
+  font: 700 18px/1.1 "Courier New", monospace;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  transform: translateY(-2px) rotate(1deg);
+}
+.theme strong {
+  background: #ecd0bf;
+  color: #862e28;
+  font: normal 44px/1 "Times New Roman", serif;
+  letter-spacing: -.025em;
+  transform: rotate(-3deg);
+}
+
+[data-layout="desktop"] .clipping {
+  display: block;
+  --z: 8;
+  width: max-content;
+  max-width: 261px;
+  padding: 6px 10px 7px;
+  overflow-wrap: anywhere;
+  color: #213247;
+  box-shadow: 2px 3px 4px rgb(25 30 28 / 28%);
+}
+.clipping-courage {
+  --x: 101px; --y: 407px; --tilt: -6deg;
+  background: #f3e9d4;
+  font: 700 17px/1.2 system-ui, sans-serif;
+}
+.clipping-morning {
+  --x: 41px; --y: 554px; --tilt: -7deg;
+  background: #e6edf1;
+  font: italic 21px/1.08 Georgia, serif;
+}
+.clipping-friends {
+  --x: 1190px; --y: 825px; --tilt: 3deg;
+  background: #eddbcf;
+  font: normal 22px/1.12 Georgia, serif;
 }

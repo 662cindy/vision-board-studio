@@ -2,7 +2,7 @@
 
 去海边看一次鲸，和在一个平常的早晨慢慢喝完一杯咖啡，两个愿望可以放在同一张纸上。
 
-我把它们拼成了这张 *Wide Awake*，还给自己写了句 *follow the light*。
+我把它们拼成了 *2027 · A Year of Firsts*，给新的一年留了几句想常常看到的话。
 
 **想用这张壁纸？** 把下面的网址发给能读 GitHub、运行项目并发回文件的 AI 助手（Agent）就好。
 
@@ -12,7 +12,7 @@ https://github.com/662cindy/vision-board-studio
 
 只发链接，默认拿到 **1920 × 1080 的横版 PNG**。不用准备照片。定制能否完成取决于助手的工具。如果助手只介绍了这个项目，你也可以[直接保存壁纸原图](wide-awake-1920x1080.png?raw=true)。
 
-[![Wide Awake｜海边的望远镜、跃鲸、极光、窗边的灯和一杯咖啡](preview.png)](wide-awake-1920x1080.png?raw=true)
+[![2027 · A Year of Firsts｜海边的望远镜、跃鲸、极光、窗边的灯和一杯咖啡](preview.png)](wide-awake-1920x1080.png?raw=true)
 
 ## 想换点什么？
 
