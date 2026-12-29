@@ -7,7 +7,7 @@
 **想用这张壁纸？** 把下面的网址发给能读 GitHub、运行项目并发回文件的 AI 助手（Agent）就好。
 
 ```text
-https://github.com/sundaysinlinen/vision-board-studio
+https://github.com/iced-8am/vision-board-studio
 ```
 
 只发链接，默认拿到 **1920 × 1080 的横版 PNG**。不用准备照片。定制能否完成取决于助手的工具。如果助手只介绍了这个项目，你也可以[直接保存壁纸原图](wide-awake-1920x1080.png?raw=true)。
